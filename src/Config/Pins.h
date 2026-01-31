@@ -228,7 +228,7 @@
 #endif
 
 #ifndef HAS_EMBEDDED_FILES
-# define HAS_EMBEDDED_FILES		0
+# define HAS_EMBEDDED_FILES		1
 #endif
 
 #if !HAS_MASS_STORAGE && !HAS_SBC_INTERFACE

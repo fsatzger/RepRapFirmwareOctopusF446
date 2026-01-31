@@ -150,7 +150,11 @@ void *Tasks::GetNVMBuffer(const uint32_t *_ecv_array _ecv_null stk) noexcept
 		SetPinMode(UsbModePin, OUTPUT_LOW);									// USB mode = device/UFP
 	}
 #endif
-	SetPinMode(DiagPin, (DiagOnPolarity) ? OUTPUT_LOW : OUTPUT_HIGH);		// set up status LED for debugging and turn it off
+	#if STM32
+		DiagPin = PA_13;
+	#endif
+	//SetPinMode(DiagPin, (DiagOnPolarity) ? OUTPUT_LOW : OUTPUT_HIGH);		// set up status LED for debugging and turn it off
+	
 #if defined(DUET3MINI) || defined(DUET3_MB6HC) || defined(DUET3_MB6XD)
 	SetPinMode(ActLedPin, (ActOnPolarity) ? OUTPUT_LOW : OUTPUT_HIGH);		// set up activity LED and turn it off
 #endif
@@ -254,6 +258,7 @@ void *Tasks::GetNVMBuffer(const uint32_t *_ecv_array _ecv_null stk) noexcept
 	mainTask.Create(MainTask, "MAIN", nullptr, TaskPriority::SpinPriority);
 
 	StepTimer::Init();				// initialise the step pulse timer now because we use it for measuring task CPU usage
+	
 	vTaskStartScheduler();			// doesn't return
 	for (;;) { }					// keep gcc happy
 }
@@ -339,7 +344,7 @@ void Tasks::Diagnostics(const StringRef& reply) noexcept
 		const struct mallinfo mi = mallinfo();
 		reply.lcatf("RAM: static %d, dynamic %d (%d recycled), never used %d, free sys stack %d",
 					(const char *_ecv_array)&_end - ramstart, mi.uordblks, mi.fordblks, GetNeverUsedRam(), GetHandlerFreeStack()/4);
-#if STM32F4
+#if 0
 		{
 			size_t ccmStatic, ccmUsed, ccmFree;
 			CoreCCMRAMUsage(ccmStatic, ccmUsed, ccmFree);

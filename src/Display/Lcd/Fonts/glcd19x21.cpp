@@ -14,7 +14,7 @@
 
 #include "RepRapFirmware.h"
 
-#if SUPPORT_DIRECT_LCD
+#if 0//SUPPORT_DIRECT_LCD
 
 #include "LcdFont.h"
 

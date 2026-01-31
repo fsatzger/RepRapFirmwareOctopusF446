@@ -414,7 +414,7 @@ typedef double floatc_t;							// type of matrix element used for calibration
 typedef float floatc_t;								// type of matrix element used for calibration
 #endif
 
-#if SUPPORT_CAN_EXPANSION
+//#if SUPPORT_CAN_EXPANSION
 
 # include <Duet3Common.h>
 
@@ -423,6 +423,7 @@ typedef Bitmap<uint32_t> ExtrudersBitmap;			// Type of a bitmap representing a s
 typedef Bitmap<uint32_t> LogicalDrivesBitmap;		// Type of a bitmap representing a set of logical drives i.e. motor sets
 typedef Bitmap<uint64_t> InputPortsBitmap;			// Type of a bitmap representing a set of input ports
 
+#if 1
 #else
 
 typedef Bitmap<uint16_t> HeatersBitmap;

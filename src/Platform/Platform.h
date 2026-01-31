@@ -72,7 +72,7 @@ constexpr size_t NumAdcFilters = NumThermistorInputs + 3;
 # else
 constexpr size_t NumAdcFilters = NumThermistorInputs + 2;
 # endif
-#elif HAS_CPU_TEMP_SENSOR && STM32
+#elif  STM32
 constexpr size_t VrefFilterIndex = NumThermistorInputs;
 constexpr size_t CpuTempFilterIndex = NumThermistorInputs + 1;
 constexpr size_t NumAdcFilters = NumThermistorInputs + 2;

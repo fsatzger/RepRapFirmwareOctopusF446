@@ -28,9 +28,9 @@ constexpr int DefaultPulsesPerClick = -4;			// values that work with displays I 
 #if SUPPORT_12864_LCD
 extern const LcdFont font7x11;
 extern const LcdFont font11x14;
-const LcdFont * const fonts[] = { &font7x11, &font11x14 };
+const LcdFont * const fonts[] = { &font7x11/*, &font11x14*/ };
 constexpr size_t SmallFontNumber = 0;
-constexpr size_t LargeFontNumber = 1;
+constexpr size_t LargeFontNumber = 0;
 #endif
 
 #if SUPPORT_ILI9488_LCD

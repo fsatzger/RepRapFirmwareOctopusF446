@@ -3108,12 +3108,12 @@ void Platform::RawMessage(MessageType type, const char *_ecv_array message) noex
 
 	if ((type & HttpMessage) != 0)
 	{
-		reprap.GetNetwork().HandleHttpGCodeReply(message);
+		//reprap.GetNetwork().HandleHttpGCodeReply(message);
 	}
 
 	if ((type & TelnetMessage) != 0)
 	{
-		reprap.GetNetwork().HandleTelnetGCodeReply(message);
+		//reprap.GetNetwork().HandleTelnetGCodeReply(message);
 	}
 
 	if ((type & Aux2Message) != 0)
@@ -3223,12 +3223,12 @@ void Platform::Message(MessageType type, OutputBuffer *buffer) noexcept
 
 		if ((type & HttpMessage) != 0)
 		{
-			reprap.GetNetwork().HandleHttpGCodeReply(buffer);
+			//reprap.GetNetwork().HandleHttpGCodeReply(buffer);
 		}
 
 		if ((type & TelnetMessage) != 0)
 		{
-			reprap.GetNetwork().HandleTelnetGCodeReply(buffer);
+			//reprap.GetNetwork().HandleTelnetGCodeReply(buffer);
 		}
 
 		if ((type & (UsbMessage | BlockingUsbMessage)) != 0)

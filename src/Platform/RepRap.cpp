@@ -26,6 +26,7 @@
 #include <CoreNotifyIndices.h>
 #include <Movement/StepperDrivers/SmartDrivers.h>
 #include "Version.h"
+#include "BoardConfig.h"
 
 #ifdef DUET_NG
 # include "DueXn.h"
@@ -470,7 +471,7 @@ void RepRap::Init() noexcept
 #if HAS_SBC_INTERFACE
 	sbcInterface = new SbcInterface();				// needs to be allocated early on Duet 2 so as to avoid using any of the last 64K of RAM
 #endif
-	network = new Network(*platform);
+	//network = new Network(*platform);
 	gCodes = new GCodes(*platform);
 	move = new Move();
 	heat = new Heat();
@@ -494,7 +495,7 @@ void RepRap::Init() noexcept
 #endif
 
 	platform->Init();
-	network->Init();
+	//network->Init();
 	SetName(DEFAULT_MACHINE_NAME);		// Network must be initialised before calling this because this calls SetHostName
 	gCodes->Init();						// must be called before Move::Init
 #if SUPPORT_CAN_EXPANSION
@@ -702,7 +703,7 @@ void RepRap::Init() noexcept
 	else
 #endif
 	{
-		network->Activate();							// need to do this here, as the configuration GCodes may set IP address etc.
+		//network->Activate();							// need to do this here, as the configuration GCodes may set IP address etc.
 #if HAS_MASS_STORAGE
 		// If we are running from SD card, run the runonce.g file if it exists, then delete it
 		if (RunStartupFile(GCodes::RUNONCE_G, false))
@@ -758,7 +759,7 @@ void RepRap::Exit() noexcept
 #if SUPPORT_DIRECT_LCD
  	display->Exit();
 #endif
-	network->Exit();
+	//network->Exit();
 	platform->Exit();
 #if SUPPORT_ACCELEROMETERS
 	Accelerometers::Exit();
@@ -1088,7 +1089,7 @@ void RepRap::GetDiagnosticsPart(unsigned int partNumber, const StringRef& reply)
 		if (!CanInterface::InExpansionMode())
 #endif
 		{
-			network->Diagnostics(0, reply);
+			//network->Diagnostics(0, reply);
 		}
 		break;
 
@@ -1102,7 +1103,7 @@ void RepRap::GetDiagnosticsPart(unsigned int partNumber, const StringRef& reply)
 			if (!CanInterface::InExpansionMode())
 #endif
 			{
-				network->Diagnostics(partNumber - (3 + Platform::NumPlatformDiagnosticParts + 10), reply);
+				//network->Diagnostics(partNumber - (3 + Platform::NumPlatformDiagnosticParts + 10), reply);
 			}
 		}
 		break;
@@ -2865,7 +2866,7 @@ void RepRap::PrepareToLoadIap() noexcept
 	// The machine will be unresponsive for a few seconds, don't risk damaging the heaters.
 	// This also shuts down tasks and interrupts that might make use of the RAM that we are about to load the IAP binary into.
 	EmergencyStop();						// this also stops CAN and stops Platform::Tick being called, which is necessary because it may access a Z probe object in RAM which will be overwritten by the IAP
-	network->Exit();						// kill the network task to stop it overwriting RAM that we use to hold the IAP
+	//network->Exit();						// kill the network task to stop it overwriting RAM that we use to hold the IAP
 #if HAS_SMART_DRIVERS
 	SmartDrivers::Exit();					// stop the drivers being polled via SPI or UART because it may use data in the last 64Kb of RAM
 #endif

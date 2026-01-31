@@ -144,11 +144,11 @@ void ValueMenuItem::Draw(Lcd &_ecv_from lcd, PixelNumber rightMargin, bool highl
 					case 31:
 					case 32:
 					case 33:
-						currentValue.SetUnsigned(reprap.GetNetwork().GetIPAddress(0).GetQuad(itemNumber - 30));
+						//currentValue.SetUnsigned(reprap.GetNetwork().GetIPAddress(0).GetQuad(itemNumber - 30));
 						break;
 
 					case 34:	// IP address in one go
-						currentValue.SetIPAddress(reprap.GetNetwork().GetIPAddress(0));
+						//currentValue.SetIPAddress(reprap.GetNetwork().GetIPAddress(0));
 						break;
 
 					case 35:	// Percentage of file that has been processed

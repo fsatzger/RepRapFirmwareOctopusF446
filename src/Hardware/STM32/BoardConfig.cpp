@@ -15,7 +15,6 @@
 #include "BoardConfig.h"
 #include "Devices.h"
 #include "RepRapFirmware.h"
-#include "SbcInterface.h"
 #include "sd_mmc.h"
 #include "SPI.h"
 #include "HardwareSPI.h"
@@ -66,7 +65,7 @@ typedef enum {
     SD_NONE = 0xff
 } SDConfigs;
 
-SDConfigs sdConfig = SD_UNKNOWN;
+SDConfigs sdConfig = SD_SDIO;
 
 static constexpr const char* boardConfigFile = "0:/sys/board.txt";
 static constexpr const char* bootConfigFile = "0:/rrfboot.txt";
@@ -735,6 +734,7 @@ void BoardConfig::Init() noexcept
     Cache::InvalidateAfterDMAReceive(BoardName, 256);
 #endif
 #endif
+
     if (!LoadBoardDefaults())
     {
         // On test builds we may not have embedded data. We assume the Sd card is SDIO and
@@ -1173,7 +1173,7 @@ void BoardConfig::PrintValue(MessageType mtype, configValueType configType, void
 extern "C" uint32_t USBReadOverrun;
 extern uint32_t _sdata;
 extern uint32_t _estack;
-#if STM32F4
+#if 0
 extern uint32_t _sccmram;
 extern uint32_t _ccmramend;
 #elif STM32H7
@@ -1301,9 +1301,9 @@ void BoardConfig::Diagnostics(MessageType mtype) noexcept
                                             (unsigned)((SCB->CPUID >> 20) & 0x0F), (unsigned)(SCB->CPUID & 0x0F));
     MessageF(mtype, "\n== RAM ==\n");
     MessageF(mtype, "RAM start 0x%x end 0x%x\n", (unsigned)&_sdata, (unsigned)&_estack);
-#if STM32F4
+#if 0
     MessageF(mtype, "CCMRAM start 0x%x end 0x%x\n", (unsigned)&_sccmram, (unsigned)&_ccmramend);
-#elif STM32H7
+#elif 0
     MessageF(mtype, "No cache RAM 1 start 0x%x end 0x%x\n", (unsigned)&_nocache_ram_start, (unsigned)&_nocache_ram_end);
     MessageF(mtype, "No cache RAM 2 start 0x%x end 0x%x\n", (unsigned)&_nocache2_ram_start, (unsigned)&_nocache2_ram_end);
 #endif
